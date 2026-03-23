@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NutriLink - Free Food Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: #fff8f0;
+    color: #333;
+}
+
+
+.header {
+    background: linear-gradient(135deg, #a97455, #6f4e37);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+}
+ 
+
+.container {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+
+.request-form {
+    background: #fff2e6;
+    padding: 22px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 25px rgba(111,78,55,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.request-form:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(111,78,55,0.3);
+}
+.request-form h2 {
+    margin-top: 0;
+    font-size: 22px;
+    color: #5a3e2b;
+    margin-bottom: 14px;
+}
+.request-form input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    transition: border 0.2s;
+}
+.request-form input:focus {
+    border-color: #a97455;
+    outline: none;
+}
+.request-form button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #6f4e37, #a97455);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:  0.3s, transform 0.2s;
+}
+.request-form button:hover {
+    background: linear-gradient(135deg, #805d46, #b38561);
+    transform: translateY(-2px);
+}
+
+
+.card {
+    background: linear-gradient(135deg, #fff8f0, #f5e9de);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 30px rgba(111,78,55,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(111,78,55,0.3);
+}
+.card .name {
+    font-weight: 700;
+    font-size: 20px;
+    color: #5a3e2b;
+}
+.card .desc {
+    font-size: 14px;
+    color: #444;
+    margin: 8px 0 12px 0;
+}
+.card .tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background-color: #4caf50; /* green for free food */
+    margin-bottom: 12px;
+}
+.card .tag.low-cost {
+    background-color: #ff9800; /* orange for low-cost */
+}
+
+/* --- Action Buttons --- */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.btn {
+    padding: 12px 18px;
+    border-radius: 14px;
+    font-size: 14px;
+    text-decoration: none;
+    text-align: center;
+    flex: 1;
+    font-weight: 600;
+    transition: transform 0.2s, 0.2s;
+}
+.map-btn {
+    background: #6f4e37;
+    color: white;
+}
+.map-btn:hover {
+    background: #805d46;
+    transform: translateY(-2px);
+}
+.call-btn {
+    background: #ccc;
+    color: black;
+}
+.call-btn:hover {
+    background: #b5b5b5;
+    transform: translateY(-2px);
+}
+
+/* --- Footer --- */
+.footer {
+    text-align: center;
+    font-size: 13px;
+    color: #777;
+    padding: 25px 0;
+    margin-top: 30px;
+}
+
+@media(max-width:600px){
+    .actions { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">🤎 NutriLink</div>
+
+<div class="container">
+
+ 
+    <div class="request-form">
+        <h2>📩 Request Food</h2>
+        <form method="post" action="{% url 'request_food' %}">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="text" name="phone" placeholder="Phone Number" required>
+           <input type="text" name="location" placeholder="Your Location" required>
+            <button type="submit">Submit Request</button>
+        </form>
+    </div>
+
+    
+    
+<div class="header">🤎 NutriLink</div>
+
+
+<div class="container">
+
+   
+    <div class="card">
+        <div class="name">Nairobi Food Bank</div>
+        <div class="desc">Provides free food packages to vulnerable families and communities.</div>
+        <div class="tag">FREE FOOD</div>
+        <div class="actions">
+            <a class="btn map-btn"
+               href="https://www.google.com/maps?q=-1.2921,36.8219"
+               target="_blank">Map</a>
+            <a class="btn call-btn" href="tel:+254700000000">Call</a>
+        </div>
+    </div>
+
+   
+    <div class="card">
+        <div class="name">Street Kitchen Nairobi</div>
+        <div class="desc">Feeds street families daily with hot meals in the CBD.</div>
+        <div class="tag">FREE MEALS</div>
+        <div class="actions">
+            <a class="btn map-btn"
+               href="https://www.google.com/maps?q=-1.2833,36.8172"
+               target="_blank">Map</a>
+            <a class="btn call-btn" href="tel:+254711111111">Call</a>
+        </div>
+    </div>
+
+    
+    <div class="card">
+        <div class="name">Shining Hope for Communities (SHOFCO)</div>
+        <div class="desc">Community support programs including food distribution in informal settlements.</div>
+        <div class="tag">FREE FOOD</div>
+        <div class="actions">
+            <a class="btn map-btn"
+               href="https://www.google.com/maps?q=-1.3133,36.7892"
+               target="_blank">Map</a>
+            <a class="btn call-btn" href="tel:+254722000000">Call</a>
+        </div>
+    </div>
+
+    
+    <div class="card">
+        <div class="name">Kilimanjaro Jamia</div>
+        <div class="desc">Very affordable local meals (ugali, rice, stew) for low-income customers.</div>
+        <div class="tag">LOW COST FOOD</div>
+        <div class="actions">
+            <a class="btn map-btn"
+               href="https://www.google.com/maps?q=-1.2833,36.8172"
+               target="_blank">Map</a>
+        </div>
+    </div>
+
+  
+    <div class="card">
+        <div class="name">Mama Oliech Restaurant</div>
+        <div class="desc">Popular for traditional meals; sometimes supports community feeding.</div>
+        <div class="tag">COMMUNITY SUPPORT</div>
+        <div class="actions">
+            <a class="btn map-btn"
+               href="https://www.google.com/maps?q=-1.3004,36.7831"
+               target="_blank">Map</a>
+        </div>
+    </div>
+
+    
+    <div class="card">
+        <div class="name">Various Local Churches & Mosques</div>
+        <div class="desc">Many offer free meals on specific days. Ask locally for schedules.</div>
+        <div class="tag">FREE MEALS (VARIES)</div>
+        <div class="actions">
+            <a class="btn map-btn"
+               href="https://www.google.com/maps/search/church+mosque+near+me"
+               target="_blank">Find Nearby</a>
+        </div>
+    </div>
+
+
+
+<div class="footer">
+NutriLink connects people to free food support in Nairobi 🤝
+</div>
+
+</body>
+</html>

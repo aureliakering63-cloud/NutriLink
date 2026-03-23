@@ -1,0 +1,28 @@
+<!-- {%  extends 'nutrilink/base.html'  %}
+
+{%  block title  %}signin{%  end block  %}
+{%  block content  %}
+<h2>signin</h2>
+<form method="post" action=".">
+    <div class= "w-1/2 my-6 p-6 bg-gray-100 rounded-xl">
+        <h1 class="mb-6 text-3xl">signin</h1>
+    {% csrf_token %}
+        <label class="inline-black mb-2">username</label>
+        {{forms.username}}
+        <label class="inline-black mb-2">email</label>
+        {{forms.email}}
+        <label class="inline-black mb-2">password1</label>
+        {{forms.password1}}
+        <label class="inline-black mb-2">password2</label>
+        {{forms.password2}}
+        {%  if form.error or form.non_field_error  %}
+        <div class="mb-3 p-6 bg-red-100 rounded-xl">
+            {%  for field in form  %}
+            {{field.error}}
+            {%  endfor  %}
+            {{form.non_field errors}}
+        </div>
+    <button type="submit" class="py-4 px-6 text-lg bg-teal-500 hover:bg-teal-700 rounded-xl text-white">Login</button>
+    </div>
+</form>
+{%  end block  %} -->
